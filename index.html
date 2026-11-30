@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>運動會分組抽籤</title>
+  <meta name="description" content="碩二與碩二、碩一與碩一隨機兩人一組，結果存在這台裝置。">
+  <meta name="theme-color" content="#2449A6">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Huninn&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="start">
+    <h1>運動會分組抽籤</h1>
+    <p class="rule">碩二跟碩二一組，碩一跟碩一一組。人數是單數時，多出來的那位標示為落單。</p>
+    <div class="actions">
+      <button id="draw" class="btn btn-go" type="button">開始抽籤</button>
+      <button id="copy" class="btn btn-quiet" type="button" hidden>複製結果</button>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+  </header>
+
+  <main>
+    <section class="lane" data-group="m2" aria-labelledby="m2-title">
+      <div class="lane-head">
+        <h2 id="m2-title">碩二</h2>
+        <p class="count" id="m2-count"></p>
+      </div>
+      <div class="field" id="m2-field"></div>
+    </section>
+
+    <section class="lane" data-group="m1" aria-labelledby="m1-title">
+      <div class="lane-head">
+        <h2 id="m1-title">碩一</h2>
+        <p class="count" id="m1-count"></p>
+      </div>
+      <div class="field" id="m1-field"></div>
+    </section>
+  </main>
+
+  <script src="roster.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

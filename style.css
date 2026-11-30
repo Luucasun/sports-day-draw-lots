@@ -1,0 +1,248 @@
+:root {
+  --track: #2449A6;
+  --track-deep: #1B3985;
+  --lane: #FFFFFF;
+  --bib: #FFFFFF;
+  --bib-m1: #FFC83A;
+  --red: #D9262E;
+  --ink: #000000;
+  --pin: #9AA3B5;
+  --gutter: 16px;
+  --font-zh: "Huninn", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-num: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--track);
+  /* 跑道表面的細顆粒 */
+  background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1.2px);
+  background-size: 5px 5px;
+  color: var(--lane);
+  font-family: var(--font-zh);
+  font-size: 1rem;
+  line-height: 1.6;
+  padding-bottom: max(48px, env(safe-area-inset-bottom));
+}
+
+/* ---------- 起跑區 ---------- */
+.start {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 40px var(--gutter) 32px;
+}
+
+h1 {
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(2.25rem, 8vw, 4rem);
+  line-height: 1.15;
+  letter-spacing: .04em;
+}
+
+.rule {
+  margin: 12px 0 0;
+  max-width: 34em;
+  font-size: 1.0625rem;
+  opacity: .9;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.btn {
+  font: inherit;
+  font-size: 1.125rem;
+  line-height: 1;
+  padding: 16px 28px;
+  border-radius: 999px;
+  cursor: pointer;
+  border: 2px solid var(--lane);
+  transition: transform .12s ease, background-color .12s ease;
+}
+.btn:active { transform: scale(.97); }
+.btn:focus-visible { outline: 3px solid var(--bib-m1); outline-offset: 3px; }
+
+.btn-go {
+  background: var(--bib-m1);
+  border-color: var(--bib-m1);
+  color: var(--ink);
+  min-width: 9em;
+}
+.btn-go:hover { background: #FFD666; }
+
+.btn-quiet {
+  background: transparent;
+  color: var(--lane);
+}
+.btn-quiet:hover { background: rgba(255,255,255,.12); }
+
+.btn[disabled] { opacity: .5; cursor: progress; }
+
+.status {
+  margin: 16px 0 0;
+  min-height: 1.6em;
+  font-size: .9375rem;
+  opacity: .8;
+}
+
+/* ---------- 跑道（每個年級一道） ---------- */
+main {
+  border-bottom: 3px solid var(--lane);
+}
+
+.lane {
+  border-top: 3px solid var(--lane);
+  padding: 24px 0 32px;
+}
+
+.lane-head,
+.field {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.lane-head {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+h2 {
+  margin: 0;
+  font-weight: 400;
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.count {
+  margin: 0;
+  font-size: .9375rem;
+  opacity: .8;
+}
+
+/* 抽籤前：出場名單 */
+.startlist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1.0625rem;
+}
+.startlist li { opacity: .92; }
+
+/* 抽籤後：號碼布 */
+.bibs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bib {
+  position: relative;
+  background: var(--bib);
+  color: var(--ink);
+  border-radius: 4px 4px 10px 10px;
+  padding: 14px 14px 16px;
+  box-shadow: 0 3px 0 var(--track-deep);
+  min-height: 168px;
+  display: flex;
+  flex-direction: column;
+}
+[data-group="m1"] .bib { background: var(--bib-m1); }
+
+/* 四角別針孔 */
+.bib::before,
+.bib::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--track);
+  box-shadow: 0 0 0 1.5px var(--pin);
+}
+.bib::before { left: 8px; }
+.bib::after { right: 8px; }
+
+.bib-no {
+  font-family: var(--font-num);
+  font-weight: 900;
+  font-size: 4rem;
+  line-height: .9;
+  text-align: center;
+  color: var(--red);
+  font-variant-numeric: tabular-nums;
+  margin-top: 6px;
+}
+[data-group="m1"] .bib-no { color: var(--ink); }
+
+.bib-names {
+  margin: 12px 0 0;
+  padding: 10px 0 0;
+  list-style: none;
+  border-top: 2px solid currentColor;
+  text-align: center;
+  font-size: 1.125rem;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+/* 落單：沒有組號，蓋章 */
+.bib.solo .bib-no { visibility: hidden; }
+.stamp {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-8deg);
+  border: 3px solid var(--red);
+  color: var(--red);
+  border-radius: 6px;
+  padding: 2px 14px;
+  font-size: 1.75rem;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+[data-group="m1"] .stamp { color: var(--ink); border-color: var(--ink); }
+
+/* 抽籤動畫：名字輪轉中 */
+.bib.spinning .bib-names { opacity: .45; }
+.bib.landed { animation: land .28s cubic-bezier(.2,1.4,.4,1); }
+@keyframes land {
+  from { transform: translateY(-6px) scale(1.04); }
+  to   { transform: none; }
+}
+
+.empty {
+  margin: 0;
+  font-size: 1.0625rem;
+}
+
+@media (min-width: 720px) {
+  .start { padding-top: 64px; padding-bottom: 48px; }
+  .bibs { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 20px; }
+  .bib-no { font-size: 4.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bib.landed { animation: none; }
+  .btn { transition: none; }
+}
